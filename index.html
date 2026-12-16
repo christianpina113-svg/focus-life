@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOCUS LIFE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>FOCUS LIFE</h1>
+        <p class="subtitulo">
+            Organiza a tua vida. Constrói o teu futuro.
+        </p>
+    </header>
+
+    <!-- INÍCIO -->
+    <section id="inicio" class="pagina ativa">
+
+        <div class="card">
+            <h2>Bem-vindo ao FOCUS LIFE!</h2>
+            <p>Organiza o teu dia e mantém o foco nos teus objetivos.</p>
+        </div>
+
+        <div class="card">
+            <h2>Modo de foco</h2>
+            <p>Concentra-te numa tarefa de cada vez.</p>
+
+            <div id="relogio">25:00</div>
+
+            <button id="iniciarFoco">Iniciar</button>
+            <button id="pausarFoco">Pausar</button>
+            <button id="reiniciarFoco">Reiniciar</button>
+        </div>
+
+    </section>
+
+    <!-- ROTINA -->
+    <section id="rotina" class="pagina">
+
+        <div class="card">
+            <h2>Os meus hábitos diários</h2>
+
+            <input
+                type="text"
+                id="novoHabito"
+                placeholder="Escreve um novo hábito..."
+            >
+
+            <button id="btnAdicionarHabito">
+                + Adicionar hábito
+            </button>
+
+            <ul id="listaHabitos"></ul>
+
+            <p id="progressoHabitos">Progresso: 0%</p>
+        </div>
+
+        <div class="card">
+            <h2>Matriz mensal de hábitos</h2>
+
+            <p>Marca os dias em que cumpriste cada hábito.</p>
+
+            <div class="matriz-scroll">
+                <table id="matrizHabitos"></table>
+            </div>
+
+            <p class="legenda-matriz">
+                <span>☑ Concluído</span>
+                <span>□ Por realizar</span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Minha rotina semanal</h2>
+
+            <label for="dia">Escolhe o dia:</label>
+
+            <select id="dia">
+                <option>Segunda-feira</option>
+                <option>Terça-feira</option>
+                <option>Quarta-feira</option>
+                <option>Quinta-feira</option>
+                <option>Sexta-feira</option>
+                <option>Sábado</option>
+                <option>Domingo</option>
+            </select>
+
+            <input
+                type="text"
+                id="tarefa"
+                placeholder="Escreve uma tarefa..."
+            >
+
+            <button id="btnAdicionar">Adicionar tarefa</button>
+        </div>
+
+        <div class="card">
+            <h2>As minhas tarefas</h2>
+            <ul id="listaTarefas"></ul>
+        </div>
+
+    </section>
+
+    <!-- METAS -->
+    <section id="metas" class="pagina">
+
+        <div class="card">
+            <h2>As minhas metas</h2>
+
+            <p>Define os teus objetivos e trabalha para alcançá-los.</p>
+
+            <input
+                type="text"
+                id="novaMeta"
+                placeholder="Escreve uma meta..."
+            >
+
+            <button id="btnAdicionarMeta">Adicionar meta</button>
+
+            <ul id="listaMetas"></ul>
+        </div>
+
+    </section>
+
+    <!-- PROGRESSO -->
+    <section id="progresso" class="pagina">
+
+        <div class="card">
+            <h2>Consistência mensal</h2>
+
+            <div class="consistencia-resumo">
+                <h3 id="percentagemMensal">0%</h3>
+                <p id="diasRegistados">Dias acompanhados: 0</p>
+            </div>
+
+            <div class="barra-progresso">
+                <div id="barraMensal"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Evolução dos meus hábitos</h2>
+
+            <p>Acompanha a tua consistência ao longo do mês.</p>
+
+            <div class="grafico-container">
+                <canvas
+                    id="graficoConsistencia"
+                    width="700"
+                    height="240">
+                </canvas>
+            </div>
+
+            <p class="legenda-grafico">
+                Percentagem diária de hábitos concluídos
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>O meu progresso</h2>
+
+            <div class="estatisticas">
+
+                <div>
+                    <h3 id="totalTarefas">0</h3>
+                    <p>Total de tarefas</p>
+                </div>
+
+                <div>
+                    <h3 id="tarefasConcluidas">0</h3>
+                    <p>Concluídas</p>
+                </div>
+
+                <div>
+                    <h3 id="habitosConcluidos">0</h3>
+                    <p>Hábitos realizados</p>
+                </div>
+
+            </div>
+
+            <p id="percentagemGeral">
+                Progresso dos hábitos: 0%
+            </p>
+        </div>
+
+    </section>
+
+    <!-- PERFIL -->
+    <section id="perfil" class="pagina">
+
+        <div class="card">
+            <h2>O meu perfil</h2>
+
+            <p>Bem-vindo ao teu espaço pessoal!</p>
+
+            <p>Aplicação: FOCUS LIFE</p>
+
+            <p>Objetivo: Organizar a rotina e melhorar a produtividade.</p>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- MENU INFERIOR -->
+<nav class="menu-inferior">
+
+    <button class="menu-item ativo" data-pagina="inicio">
+        🏠
+        <span>Início</span>
+    </button>
+
+    <button class="menu-item" data-pagina="rotina">
+        📅
+        <span>Rotina</span>
+    </button>
+
+    <button class="menu-item" data-pagina="metas">
+        🎯
+        <span>Metas</span>
+    </button>
+
+    <button class="menu-item" data-pagina="progresso">
+        📊
+        <span>Progresso</span>
+    </button>
+
+    <button class="menu-item" data-pagina="perfil">
+        👤
+        <span>Perfil</span>
+    </button>
+
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>

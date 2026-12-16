@@ -1,0 +1,26 @@
+
+{
+  "name": "FOCUS LIFE",
+  "short_name": "FOCUS LIFE",
+  "description": "A tua aplicação de organização pessoal e produtividade.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b08",
+  "theme_color": "#a3ff12",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+
+/* =====================================
+   FOCUS LIFE 2.0 - DESIGN
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #080a08;
+    --cartao: #111511;
+    --cartao2: #191f19;
+    --verde: #d5f36a;
+    --texto: #f5f5f5;
+    --cinzento: #929992;
+    --borda: #293129;
+}
+
+body {
+    margin: 0;
+    padding: 20px 15px 105px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* CABEÇALHO */
+
+header {
+    padding: 15px 5px 25px;
+}
+
+h1 {
+    font-size: 29px;
+    letter-spacing: 4px;
+    margin: 0 0 8px;
+    color: var(--verde);
+}
+
+.subtitulo {
+    color: var(--cinzento);
+    font-size: 13px;
+}
+
+/* PÁGINAS */
+
+.pagina {
+    display: none;
+    animation: aparecer .3s ease;
+}
+
+.pagina.ativa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CARTÕES */
+
+.card {
+    background: linear-gradient(145deg, #151a15, #0e120e);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 21px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 25px #00000030;
+    transition: border-color .25s, transform .25s;
+}
+
+.card:active {
+    border-color: #52633c;
+}
+
+.card h2 {
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.card p {
+    color: var(--cinzento);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ESTATÍSTICAS */
+
+.estatisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.estatisticas div {
+    background: var(--cartao2);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 14px 6px;
+    text-align: center;
+}
+
+.estatisticas h3 {
+    color: var(--verde);
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.estatisticas p {
+    font-size: 10px;
+    margin: 0;
+}
+
+/* TEMPORIZADOR */
+
+#relogio {
+    font-size: 56px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--verde);
+    margin: 30px 0;
+    letter-spacing: 3px;
+}
+
+/* BOTÕES */
+
+button {
+    background: var(--verde);
+    color: #101410;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    margin: 5px 2px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:active {
+    transform: scale(.96);
+    opacity: .8;
+}
+
+/* CAMPOS */
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #353d35;
+    border-radius: 9px;
+    background: var(--cartao2);
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--verde);
+}
+
+input::placeholder {
+    color: #777;
+}
+
+/* LISTAS */
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    padding: 9px 5px;
+    margin-bottom: 5px;
+    color: var(--texto);
+}
+
+.concluida,
+.meta-concluida {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+/* HÁBITOS */
+
+#listaHabitos {
+    list-style: none;
+    padding: 0;
+}
+
+#listaHabitos li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--borda);
+    padding: 14px 5px;
+}
+
+#listaHabitos input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--verde);
+    margin: 0;
+}
+
+/* METAS */
+
+#listaMetas {
+    padding-left: 20px;
+}
+
+#listaMetas li {
+    background: var(--cartao2);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 13px;
+    margin: 10px 0;
+}
+
+/* MENU INFERIOR */
+
+.menu-inferior {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 76px;
+    background: #101410;
+    border-top: 1px solid var(--borda);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 2px;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+}
+
+.menu-item {
+    background: transparent;
+    color: #858d85;
+    border: none;
+    padding: 7px 3px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 20px;
+}
+
+.menu-item span {
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.menu-item.ativo {
+    color: var(--verde);
+}
+
+/* MATRIZ MENSAL */
+
+.matriz-scroll {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+#matrizHabitos {
+    border-collapse: collapse;
+    min-width: 650px;
+    width: 100%;
+    font-size: 11px;
+}
+
+#matrizHabitos th,
+#matrizHabitos td {
+    border-bottom: 1px solid var(--borda);
+    padding: 9px 5px;
+    text-align: center;
+}
+
+#matrizHabitos th {
+    color: var(--verde);
+}
+
+#matrizHabitos td:first-child,
+#matrizHabitos th:first-child {
+    text-align: left;
+    color: #eee;
+    min-width: 115px;
+}
+
+#matrizHabitos input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--verde);
+    cursor: pointer;
+}
+
+#matrizHabitos input:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.legenda-matriz {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 11px;
+}
+
+/* CONSISTÊNCIA MENSAL */
+
+.consistencia-resumo {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.consistencia-resumo h3 {
+    font-size: 45px;
+    color: var(--verde);
+    margin: 10px 0;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 10px;
+    background: var(--borda);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barraMensal {
+    width: 0%;
+    height: 100%;
+    background: var(--verde);
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+/* GRÁFICO */
+
+.grafico-container {
+    width: 100%;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#graficoConsistencia {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.legenda-grafico {
+    font-size: 11px;
+    color: #999;
+    text-align: center;
+}
+
+/* ECRÃS MAIORES */
+
+@media (min-width: 700px) {
+    .container {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .menu-inferior {
+        max-width: 700px;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid var(--borda);
+        border-radius: 15px 15px 0 0;
+    }
+}
+
+
